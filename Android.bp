@@ -651,15 +651,6 @@ dex_import {
 }
 
 dex_import {
-    name: "com.google.android.camerax.extensions",
-    owner: "google",
-    jars: [
-        "proprietary/system_ext/framework/com.google.android.camerax.extensions.jar",
-    ],
-    system_ext_specific: true,
-}
-
-dex_import {
     name: "com.google.pixel.camera.connectivity",
     owner: "google",
     jars: [
@@ -765,58 +756,6 @@ prebuilt_etc_xml {
     filename_from_src: true,
     sub_dir: "vintf/manifest",
     recovery: true,
-}
-
-rust_prebuilt_binary {
-    name: "dump_modem",
-    owner: "google",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/dump/dump_modem",
-            ],
-            shared_libs: [
-                "libc",
-            ],
-            rustlibs: [
-                "libstd",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "dump",
-    soc_specific: true,
-}
-
-rust_prebuilt_binary {
-    name: "gpuflag",
-    owner: "google",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/gpuflag",
-            ],
-            shared_libs: [
-                "libc",
-            ],
-            rustlibs: [
-                "libandroid_logger",
-                "librustutils",
-                "liblog_rust",
-                "libstd",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
 }
 
 cc_prebuilt_binary {
@@ -4117,7 +4056,7 @@ cc_prebuilt_library_shared {
                 "libbinder",
                 "libcutils",
                 "liblog",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libutils",
                 "libc++",
                 "libc",
@@ -4135,7 +4074,7 @@ cc_prebuilt_library_shared {
                 "libbinder",
                 "libcutils",
                 "liblog",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libutils",
                 "libc++",
                 "libc",
@@ -4709,7 +4648,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libgooglerilaudio.so",
             ],
             shared_libs: [
-                "vendor.google.whitechapel.audio.extension-V8-ndk",
+                "vendor.google.whitechapel.audio.extension-V10-ndk",
                 "libbase",
                 "libbinder_ndk",
                 "libcutils",
@@ -4728,7 +4667,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libgooglerilaudio.so",
             ],
             shared_libs: [
-                "vendor.google.whitechapel.audio.extension-V8-ndk",
+                "vendor.google.whitechapel.audio.extension-V10-ndk",
                 "libbase",
                 "libbinder_ndk",
                 "libcutils",
@@ -5055,82 +4994,6 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libutils",
                 "lassen_dmd_constants",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libprotobuf-cpp-full-6.33.5-absl20260526",
-    owner: "google",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libprotobuf-cpp-full-6.33.5-absl20260526.so",
-            ],
-            shared_libs: [
-                "libz",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libprotobuf-cpp-full-6.33.5-absl20260526.so",
-            ],
-            shared_libs: [
-                "libz",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libprotobuf-cpp-lite-6.33.5-absl20260526",
-    owner: "google",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/libprotobuf-cpp-lite-6.33.5-absl20260526.so",
-            ],
-            shared_libs: [
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libprotobuf-cpp-lite-6.33.5-absl20260526.so",
-            ],
-            shared_libs: [
-                "liblog",
                 "libc++",
                 "libc",
                 "libm",
@@ -5569,7 +5432,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib/libsitril.so",
             ],
             shared_libs: [
-                "vendor.google.whitechapel.audio.extension-V8-ndk",
+                "vendor.google.whitechapel.audio.extension-V10-ndk",
                 "libril_gfeature",
                 "libbinder_ndk",
                 "libgooglerilaudio",
@@ -5600,7 +5463,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libsitril.so",
             ],
             shared_libs: [
-                "vendor.google.whitechapel.audio.extension-V8-ndk",
+                "vendor.google.whitechapel.audio.extension-V10-ndk",
                 "libril_gfeature",
                 "libbinder_ndk",
                 "libgooglerilaudio",
@@ -5744,6 +5607,8 @@ cc_prebuilt_library_shared {
                 "libhardware",
                 "liblog",
                 "libutils",
+                "libbinder_ndk",
+                "usf_sensor_hal_flags_c_lib",
                 "libc++",
                 "libc",
                 "libm",
@@ -5763,6 +5628,8 @@ cc_prebuilt_library_shared {
                 "libhardware",
                 "liblog",
                 "libutils",
+                "libbinder_ndk",
+                "usf_sensor_hal_flags_c_lib",
                 "libc++",
                 "libc",
                 "libm",
@@ -6145,6 +6012,47 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "usf_sensor_hal_flags_c_lib",
+    owner: "google",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/usf_sensor_hal_flags_c_lib.so",
+            ],
+            shared_libs: [
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/usf_sensor_hal_flags_c_lib.so",
+            ],
+            shared_libs: [
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "liblog",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.google.battery_mitigation-V1-ndk",
     owner: "google",
     strip: {
@@ -6282,6 +6190,47 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "vendor.google.whitechapel.audio.extension-V10-ndk",
+    owner: "google",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/vendor.google.whitechapel.audio.extension-V10-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "android.hardware.common.fmq-V1-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.google.whitechapel.audio.extension-V10-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "android.hardware.common-V2-ndk",
+                "android.hardware.common.fmq-V1-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.google.whitechapel.audio.extension-V5-ndk",
     owner: "google",
     strip: {
@@ -6303,43 +6252,6 @@ cc_prebuilt_library_shared {
         android_arm64: {
             srcs: [
                 "proprietary/vendor/lib64/vendor.google.whitechapel.audio.extension-V5-ndk.so",
-            ],
-            shared_libs: [
-                "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "both",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.google.whitechapel.audio.extension-V8-ndk",
-    owner: "google",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm: {
-            srcs: [
-                "proprietary/vendor/lib/vendor.google.whitechapel.audio.extension-V8-ndk.so",
-            ],
-            shared_libs: [
-                "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.google.whitechapel.audio.extension-V8-ndk.so",
             ],
             shared_libs: [
                 "libbinder_ndk",
@@ -6776,7 +6688,7 @@ cc_prebuilt_library_shared {
                 "libnosprotos",
                 "libutils",
                 "android.hardware.oemlock-V1-ndk",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "nos_app_avb",
                 "libbinder_ndk",
                 "libc++",
@@ -6918,7 +6830,7 @@ cc_prebuilt_library_shared {
                 "libnos_citadeld_proxy",
                 "libnos_feature",
                 "libutils",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "nos_app_keymaster",
                 "android.hardware.security.keymint-V3-ndk",
                 "libkeymint_support_V3",
@@ -6952,7 +6864,7 @@ cc_prebuilt_library_shared {
                 "libnosprotos",
                 "libutils",
                 "android.hardware.weaver-V3-ndk",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "nos_app_weaver",
                 "libnos_citadeld_proxy",
                 "libnos_feature",
@@ -6990,7 +6902,7 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "android.hardware.weaver-V3-ndk",
                 "libbinder_ndk",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "nos_app_weaver",
                 "libnos_citadeld_proxy",
                 "libc++",
@@ -7394,7 +7306,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/hw/android.hardware.vibrator-impl.cs40l26.so",
             ],
             shared_libs: [
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libbinder_ndk",
                 "libhardware",
                 "liblog",
@@ -7487,7 +7399,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libExynosHWCService.so",
             ],
             shared_libs: [
-                "com.google.hardware.pixel.display-V23-ndk",
+                "com.google.hardware.pixel.display-V24-ndk",
                 "liblog",
                 "libcutils",
                 "libutils",
@@ -7755,7 +7667,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libexynosdisplay.so",
             ],
             shared_libs: [
-                "com.google.hardware.pixel.display-V23-ndk",
+                "com.google.hardware.pixel.display-V24-ndk",
                 "liblog",
                 "libcutils",
                 "libhardware",
@@ -7878,6 +7790,30 @@ rust_prebuilt_dylib {
             ],
             shared_libs: [
                 "libc",
+            ],
+            rustlibs: [
+                "libstd",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+rust_prebuilt_dylib {
+    name: "libgpuflag_img_aconfig_rust",
+    owner: "google",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libgpuflag_img_aconfig_rust.dylib.so",
+            ],
+            shared_libs: [
+                "libc",
+            ],
+            rustlibs: [
+                "libstd",
             ],
         },
     },
@@ -8178,7 +8114,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libmodem_svc_proto_legacy_soong.so",
             ],
             shared_libs: [
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libcutils",
                 "liblog",
                 "libbase",
@@ -8379,11 +8315,12 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "android.frameworks.stats-V3-ndk",
                 "libbase",
+                "libz",
                 "libbinder_ndk",
                 "libcutils",
                 "libhidlbase",
                 "liblog",
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libutils",
                 "libsensorndkbridge",
                 "pixelatoms-cpp",
@@ -8577,7 +8514,7 @@ cc_prebuilt_library_shared {
                 "libbase",
                 "libcutils",
                 "libsit_oem_proto",
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libc++",
                 "libc",
                 "libm",
@@ -8602,7 +8539,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libsit_oem_proto.so",
             ],
             shared_libs: [
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libc++",
                 "libc",
                 "libm",
@@ -8839,7 +8776,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/pixelatoms-cpp.so",
             ],
             shared_libs: [
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libc++",
                 "libc",
                 "libm",
@@ -9008,7 +8945,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.google.wireless_charger-V8-ndk",
+    name: "vendor.google.wireless_charger-V9-ndk",
     owner: "google",
     strip: {
         none: true,
@@ -9016,7 +8953,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/vendor.google.wireless_charger-V8-ndk.so",
+                "proprietary/vendor/lib64/vendor.google.wireless_charger-V9-ndk.so",
             ],
             shared_libs: [
                 "libbinder_ndk",
@@ -9045,7 +8982,7 @@ cc_prebuilt_library_shared {
             ],
             shared_libs: [
                 "libbinder_ndk",
-                "vendor.google.wireless_charger-V8-ndk",
+                "vendor.google.wireless_charger-V9-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -9094,7 +9031,7 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/vendor_chre_metrics-cpp.so",
             ],
             shared_libs: [
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libc++",
                 "libc",
                 "libm",
@@ -9116,10 +9053,10 @@ prebuilt_apex {
 }
 
 prebuilt_apex {
-    name: "com.google.android.widevine-15027108-cp2a",
+    name: "com.google.android.widevine-15719561",
     owner: "google",
-    src: "proprietary/vendor/apex/com.google.android.widevine-15027108-cp2a.apex",
-    filename: "com.google.android.widevine-15027108-cp2a.apex",
+    src: "proprietary/vendor/apex/com.google.android.widevine-15719561.apex",
+    filename: "com.google.android.widevine-15719561.apex",
     soc_specific: true,
 }
 
@@ -9760,6 +9697,31 @@ sh_binary {
     soc_specific: true,
 }
 
+rust_prebuilt_binary {
+    name: "dump_modem",
+    owner: "google",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/dump/dump_modem",
+            ],
+            shared_libs: [
+                "libc",
+            ],
+            rustlibs: [
+                "libstd",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "dump",
+    soc_specific: true,
+}
+
 cc_prebuilt_binary {
     name: "dump_modemlog",
     owner: "google",
@@ -10018,6 +9980,33 @@ sh_binary {
     soc_specific: true,
 }
 
+rust_prebuilt_binary {
+    name: "gpuflag",
+    owner: "google",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/gpuflag",
+            ],
+            shared_libs: [
+                "libc",
+            ],
+            rustlibs: [
+                "libandroid_logger",
+                "librustutils",
+                "liblog_rust",
+                "libstd",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    soc_specific: true,
+}
+
 cc_prebuilt_binary {
     name: "android.hardware.authsecret-service.citadel",
     owner: "google",
@@ -10176,7 +10165,7 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/hw/android.hardware.composer.hwc3-service.pixel",
             ],
             shared_libs: [
-                "com.google.hardware.pixel.display-V23-ndk",
+                "com.google.hardware.pixel.display-V24-ndk",
                 "android.hardware.graphics.composer3-V5-ndk",
                 "android.hardware.graphics.composer@2.1-resources",
                 "android.hardware.graphics.composer@2.2-resources",
@@ -10232,7 +10221,7 @@ cc_prebuilt_binary {
                 "libcutils",
                 "libjsoncpp",
                 "liblog",
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libutils",
                 "server_configurable_flags",
                 "pixelatoms-cpp",
@@ -10534,7 +10523,7 @@ cc_prebuilt_binary {
                 "libbinder_ndk",
                 "liblog",
                 "libnativewindow",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libutils",
                 "android.hardware.neuralnetworks-V4-ndk",
                 "android.hardware.neuralnetworks@1.0",
@@ -10614,7 +10603,7 @@ cc_prebuilt_binary {
                 "libbinder_ndk",
                 "libperfmgr",
                 "libprocessgroup",
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libjsoncpp",
                 "pixel-power-ext-V2-ndk",
                 "android.frameworks.stats-V3-ndk",
@@ -10718,12 +10707,12 @@ cc_prebuilt_binary {
                 "libbase",
                 "libbinder_ndk",
                 "libcppbor",
+                "libutils",
                 "libnos",
                 "libnosprotos",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libkeymaster_portable",
                 "liblog",
-                "libutils",
                 "android.hardware.security.rkp-V3-ndk",
                 "android.hardware.security.sharedsecret-V1-ndk",
                 "android.hardware.security.keymint-impl.nos",
@@ -10793,25 +10782,25 @@ cc_prebuilt_binary {
             ],
             shared_libs: [
                 "android.hardware.usb-V4-ndk",
-                "libbase",
-                "libbinder",
-                "libhidlbase",
-                "liblog",
-                "libusbhost",
-                "libutils",
-                "libhardware",
+                "android.frameworks.stats-V3-ndk",
+                "android.hardware.thermal-V1-ndk",
                 "android.hardware.thermal@1.0",
                 "android.hardware.thermal@2.0",
-                "android.hardware.thermal-V1-ndk",
+                "libaconfig_storage_read_api_cc",
+                "libbase",
+                "libbinder_ndk",
+                "libbinder",
+                "libcutils",
+                "libhardware",
+                "libhidlbase",
+                "liblog",
+                "libprotobuf-cpp-lite",
+                "libusbhost",
+                "libutils",
+                "pixelatoms-cpp",
+                "server_configurable_flags",
                 "android.hardware.usb.gadget@1.0",
                 "android.hardware.usb.gadget-V1-ndk",
-                "libcutils",
-                "android.frameworks.stats-V3-ndk",
-                "pixelatoms-cpp",
-                "libbinder_ndk",
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
-                "server_configurable_flags",
-                "libaconfig_storage_read_api_cc",
                 "libc++",
                 "libc",
                 "libm",
@@ -10869,7 +10858,7 @@ cc_prebuilt_binary {
                 "proprietary/vendor/bin/hw/android.hardware.vibrator-service.cs40l26",
             ],
             shared_libs: [
-                "libprotobuf-cpp-lite-6.33.5-absl20260526",
+                "libprotobuf-cpp-lite",
                 "libbinder_ndk",
                 "libhardware",
                 "liblog",
@@ -11538,7 +11527,7 @@ cc_prebuilt_binary {
                 "libutils",
                 "libwlcproto_aidl-default",
                 "librtxproto_aidl-default",
-                "vendor.google.wireless_charger-V8-ndk",
+                "vendor.google.wireless_charger-V9-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -11570,7 +11559,7 @@ cc_prebuilt_binary {
                 "libcrypto",
                 "libutils-default",
                 "libcutils",
-                "vendor.google.wireless_charger-V8-ndk",
+                "vendor.google.wireless_charger-V9-ndk",
                 "vendor.google.wireless_charger.service-V3-ndk",
                 "android.hardware.health-V4-ndk",
                 "server_configurable_flags",
@@ -11828,7 +11817,7 @@ cc_prebuilt_binary {
                 "libcutils",
                 "libjsoncpp",
                 "libmodem_svc_proto_legacy_soong",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libbase",
                 "liblog",
                 "libaconfig_storage_read_api_cc",
@@ -11860,7 +11849,7 @@ cc_prebuilt_binary {
                 "libcutils",
                 "libjsoncpp",
                 "libmodem_svc_proto_legacy_soong",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libbase",
                 "liblog",
                 "libaconfig_storage_read_api_cc",
@@ -12004,7 +11993,7 @@ cc_prebuilt_binary {
                 "libutils",
                 "android.frameworks.stats-V2-ndk",
                 "libbinder_ndk",
-                "libprotobuf-cpp-full-6.33.5-absl20260526",
+                "libprotobuf-cpp-full",
                 "libtouchflow",
                 "server_configurable_flags",
                 "libaconfig_storage_read_api_cc",
